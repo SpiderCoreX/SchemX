@@ -1,0 +1,153 @@
+# ============================================================
+#  SchemX configuration
+#  SchemX shows a private per-player ghost preview of a
+#  WorldEdit schematic and positions it with control items.
+#  The ghost never edits the world; /schemx confirm pastes
+#  the exact previewed position through the WorldEdit API
+#  (recorded in the player's WorldEdit history for //undo).
+# ============================================================
+
+worldedit:
+  # Leave empty (recommended): automatically use the exact folder
+  # WorldEdit itself uses, based on WorldEdit's own configuration
+  # (schematic-save-dir inside plugins/WorldEdit by default).
+  # Only set this if automatic detection fails on your server.
+  # It may be an absolute path, or a path relative to the
+  # WorldEdit working directory (normally plugins/WorldEdit).
+  schematic-folder: ""
+
+preview:
+  # Safety limits. A schematic larger than these is rejected
+  # before any preview is sent. Raise them only if your server
+  # has RAM/network headroom and your players need bigger previews.
+  max-blocks: 100000        # Max non-air blocks shown in one preview.
+  max-volume: 5000000       # Max width*height*length cells read from a schematic.
+  max-file-size-mb: 64      # Max schematic file size, in megabytes.
+
+  # Sending controls. Ghost blocks are sent to the previewing
+  # player only, in batches, and unchanged blocks are not re-sent.
+  batch-size: 500           # Blocks per packet batch.
+  blocks-per-tick: 2000     # Max new ghost blocks sent per update tick while rendering.
+  restore-blocks-per-tick: 10000  # Max blocks restored per tick when cancelling (faster cleanup).
+  update-interval-ticks: 1  # How often pending batches are sent (1 = every tick).
+
+  # Where a new preview first appears: centred in front of the player.
+  center-on-player: true
+  forward-distance: 4       # Blocks in front of the player.
+
+controls:
+  # Physical control items - exactly seven, arranged in hotbar slots 1-7
+  # automatically after /schemx load:
+  #   Arrow ............. move preview forward (horizontal facing)
+  #   Spectral arrow .... move preview backward
+  #   Sugar ............. move preview up
+  #   Sand .............. move preview down
+  #   Clock ............. rotate preview (angle/direction from settings)
+  #   Emerald ........... confirm: paste the preview via the WorldEdit API
+  #   Barrier ........... cancel: remove the preview, world untouched
+  # Right-click to use. Dropping, crafting and moving them is blocked.
+  # Items occupying those slots are moved aside and returned when the
+  # preview ends - never deleted. Settings are opened with /schemx
+  # settings, not with an item. Control items only ever affect the
+  # player's own preview.
+
+  # Optional hotkey controls while previewing (in addition to the items):
+  #   Right-click (any normal item) ... move 1 block in the look direction
+  #   Sneak + right-click ............. rotate 90 degrees counter-clockwise
+  #   F key (swap hands) .............. rotate 90 degrees clockwise
+  # Off by default so positioning happens only with the control items.
+  interactive-controls: false
+
+  # While previewing, stop the player placing/breaking real blocks.
+  # Recommended: true.
+  prevent-real-block-edits: true
+
+debug: false
+
+# ------------------------------------------------------------
+# Messages. Colour codes with & are supported.
+# Placeholders look like %name% (for example %file%, %x%).
+# ------------------------------------------------------------
+messages:
+  prefix: "&8[&bSchemX&8] &r"
+  no-permission: "%prefix%&cYou do not have permission to do that. Required: %permission%"
+  players-only: "%prefix%&cOnly players can use this command. Spectators/consoles cannot preview."
+  folder-not-found: "%prefix%&cThe WorldEdit schematics folder was not found: %folder% &cCreate it (or save a schematic with WorldEdit //schem save) and try again."
+  schem-not-found: "%prefix%&cSchematic not found: &e%file% &cTip: use &e/schemx list &c- files are read from %folder%"
+  invalid-filename: "%prefix%&cInvalid schematic name. Use a file inside the WorldEdit schematics folder, for example &e/schemx load castle.schem"
+  unsupported-format: "%prefix%&cUnsupported schematic format for &e%file%&c. Supported extensions (from your WorldEdit): %formats%"
+  too-large-blocks: "%prefix%&cThat schematic has more than %max% non-air blocks (stopped at %count%). Raise preview.max-blocks in config.yml if your server can handle it."
+  too-large-volume: "%prefix%&cThat schematic is too large to preview safely: %volume% cells (limit %max%)."
+  too-large-file: "%prefix%&cThat schematic file is too large to preview safely (%size% MB, limit %max% MB)."
+  read-failed: "%prefix%&cCould not read that schematic. See the server console for details. (%detail%)"
+  loading: "%prefix%&eLoading %file%..."
+  loaded: "%prefix%&aLoaded &e%file%&a (%blocks% blocks, %dims%)."
+  no-active-preview: "%prefix%&cYou have no active preview. Use &e/schemx load <file> &cto start one."
+  usage-at: "%prefix%&cUsage: &e/schemx at <x> <y> <z>&c - move the preview corner to exact coordinates."
+  invalid-coordinates: "%prefix%&cCoordinates must be whole numbers: &e/schemx at <x> <y> <z>"
+  custom-move-prompt: "&eType a movement distance (1-100) in chat and press Enter."
+  custom-rot-prompt: "&eType a rotation angle in chat (multiple of 90, e.g. 0, 90, 180, 270) and press Enter."
+  invalid-move-distance: "&c'%value%' is not a whole number from 1 to 100."
+  invalid-rotation-angle: "&c'%value%' is not a multiple of 90 degrees (voxel grid)."
+  maxblocks-usage: "%prefix%&cUsage: &e/schemx maxblocks <number>&c (current: %current%, safe range 1,000-1,000,000)"
+  maxblocks-invalid: "%prefix%&c'%value%' is not a whole number."
+  maxblocks-clamped: "%prefix%&e%value% is outside the safe range (1,000-1,000,000); using %applied%."
+  maxblocks-set: "%prefix%&apreview.max-blocks set to &e%value%&a and saved to config.yml. New loads use it; active previews are unaffected."
+  maxblocks-set-runtime: "%prefix%&epreview.max-blocks set to %value% &7for this restart only - config.yml could not be updated (see console)."
+  preview-started: "%prefix%&aPreview started. &7Use the control items in your hotbar to position it, then Confirm to paste. &7/schemx help for all commands."
+  preview-replaced: "%prefix%&eYour previous preview was replaced by the new one."
+  preview-cancelled: "%prefix%&ePreview cancelled. The real world was never changed."
+  paste-success: "%prefix%&aPasted &e%file% &ain world &e%world% &7(%dims%, %blocks% blocks, %affected% changed) &7- anchor &e%x%, %y%, %z% &7- you can &e//undo&7."
+  paste-failure: "%prefix%&cPaste failed for &e%file%&c. The preview was discarded; check the server console for details. The world may be partially changed - use &e//undo&c to revert."
+  paste-world-missing: "%prefix%&cPaste failed: the target world is no longer loaded. The preview was discarded; the world was not changed."
+  control-items-given: "&eControl items arranged: &7move, rotate, confirm, cancel &8(hotbar slots 1-7)"
+  items-stashed: "&eInventory full: %count% of your item(s) were set aside and return when the preview ends."
+  items-restored-dropped: "&e%count% set-aside item(s) had no inventory space and were dropped at your feet."
+  confirm-prompt: "%prefix%&ePress &aConfirm&e again within 10 seconds to paste at the previewed position. Any movement cancels this prompt."
+  already-cancelling: "%prefix%&eThat preview is already being removed..."
+  list-header: "%prefix%&bSchematics in the WorldEdit folder (%folder%): &7page %page% of %pages%"
+  list-entry: "&7- &e%file% &8(%size%)"
+  list-empty: "%prefix%&cNo schematic files found in %folder%. &7Save one with WorldEdit (//schem save name) or copy a .schem file there."
+  list-none-on-page: "%prefix%&cNo schematics on page %page%."
+  list-truncated: "%prefix%&eShowing the first 2000 files. Use tab-completion or sub-folders to find the rest."
+  reload-done: "%prefix%&aConfiguration reloaded. Active previews were cancelled safely. WorldEdit schematics folder: %folder%"
+  reload-failed: "%prefix%&cReload failed - check config.yml. Previous settings are still in use. (%detail%)"
+  info-lines:
+    - "%prefix%&bSchemX %version% diagnostics"
+    - "&7Paper/Minecraft: &e%server% &7| Java: &e%java%"
+    - "&7WorldEdit: &e%worldedit% &7| Schematics folder: &e%folder%"
+    - "&7Folder exists: &e%folder-exists% &7| Active previews: &e%active-previews%"
+    - "&7Limits: &e%max-blocks% blocks, %max-volume% cells, %max-file-mb% MB &7| Batch: &e%batch-size% &7| Per tick: &e%blocks-per-tick%"
+    - "&7ProtocolLib required: &eno &7(ghost blocks use Paper's built-in per-player block changes)"
+  help-lines:
+    - "%prefix%&bSchemX &7- 3D ghost preview for WorldEdit schematics. The ghost is private; confirm pastes through WorldEdit."
+    - "&e/schemx load <file> &7- load a schematic from the WorldEdit folder and preview it"
+    - "&e/schemx list [page] &7- list schematics WorldEdit can see"
+    - "&e/schemx at <x> <y> <z> &7- move the preview corner to exact coordinates"
+    - "&e/schemx flip <x|y> &7- flip the ghost horizontal (x) / vertical (y)"
+    - "&e/schemx settings &7- open the Settings GUI (movement, rotation, private/public visibility)"
+    - "&e/schemx confirm &7- paste the previewed schematic at its exact position via WorldEdit (undoable)"
+    - "&e/schemx cancel &7- remove ghost and free all preview data (world untouched)"
+    - "&e/schemx help &7- this help"
+    - "&e/schemx reload &7- reload config (admin) - cancels active previews first"
+    - "&e/schemx maxblocks <n> &7- change preview.max-blocks live and save it to config.yml (admin)"
+    - "&e/schemx info &7- diagnostics: versions, folder, limits (admin)"
+    - "&7Control items (given on load): move forward/back/up/down, rotate, confirm (paste), cancel."
+  invalid-page: "%prefix%&cInvalid page '%page%'."
+  unknown-subcommand: "%prefix%&cUnknown subcommand '%sub%'. Type &e/schemx help&c."
+  world-changed-cancel: "%prefix%&ePreview cancelled because you changed world. The real world was never changed."
+  transformed: "&7Rotation &e%rotation%° &7Flip X: &e%flipx% &7Flip Y: &e%flipy%"
+  moved: "&7Preview at &e%x%, %y%, %z%"
+  invalid-flip-axis: "%prefix%&cUsage: &e/schemx flip <x|y>&c (x = horizontal mirror, y = vertical/upside-down mirror)."
+
+  # Physical control item display names (given automatically on load).
+  control-items:
+    move-forward: "&aMove Forward"
+    move-backward: "&eMove Backward"
+    move-up: "&bMove Up"
+    move-down: "&6Move Down"
+    rotate: "&bRotate"
+    confirm: "&aConfirm Paste"
+    cancel: "&cCancel Preview"
+    lore:
+      - "&7Right-click to use during your preview"

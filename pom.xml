@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.schemx</groupId>
+    <artifactId>schemx</artifactId>
+    <version>2.0.0</version>
+    <name>SchemX</name>
+    <description>Lightweight 3D schematic ghost preview and positioning for Paper, pasted through the official WorldEdit API.</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Primary compile target: the server line this build is tested against
+             (Paper 26.4.1 / Minecraft 26.4.1). Bytecode is still release 21 so
+             one JAR loads on Java 21 through 25. The 'compat' profile re-compiles
+             the same sources against the oldest supported line (Paper 1.21.1 /
+             WorldEdit 7.3.6) as a cross-version API check in CI. -->
+        <paper.version>26.4.1.build.81-alpha</paper.version>
+        <worldedit.version>7.4.6</worldedit.version>
+        <junit.version>5.11.3</junit.version>
+        <maven.compiler.release>21</maven.compiler.release>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+        <repository>
+            <id>enginehub</id>
+            <name>EngineHub</name>
+            <url>https://maven.enginehub.org/repo/</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <!-- Compile target: Paper API (provided only, never bundled). -->
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>${paper.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- WorldEdit is a REQUIRED external dependency. Provided only: this jar
+             is never bundled into SchemX and WorldEdit must be installed
+             separately. Paste/history operations use this API at runtime. -->
+        <dependency>
+            <groupId>com.sk89q.worldedit</groupId>
+            <artifactId>worldedit-bukkit</artifactId>
+            <version>${worldedit.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.sk89q.worldedit</groupId>
+            <artifactId>worldedit-core</artifactId>
+            <version>${worldedit.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>SchemX-${project.version}</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>21</release>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Cross-version API check: compiles the identical sources against the
+             oldest supported Paper/WorldEdit line. Run in CI after the main
+             build: ./mvnw -B -Pcompat compile -->
+        <profile>
+            <id>compat</id>
+            <properties>
+                <paper.version>1.21.1-R0.1-SNAPSHOT</paper.version>
+                <worldedit.version>7.3.6</worldedit.version>
+            </properties>
+        </profile>
+    </profiles>
+</project>

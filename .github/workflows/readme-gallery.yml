@@ -1,0 +1,42 @@
+name: README Gallery
+
+on:
+  push:
+    paths:
+      - 'assets/images/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-gallery
+  cancel-in-progress: true
+
+jobs:
+  update-gallery:
+    name: Update README gallery
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Regenerate gallery section
+        run: python .github/scripts/gallery.py
+
+      - name: Commit updated README
+        run: |
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "docs: auto-update README gallery"
+            git push
+          else
+            echo "README already up to date"
+          fi

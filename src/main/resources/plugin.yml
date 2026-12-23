@@ -1,0 +1,34 @@
+name: SchemX
+version: ${project.version}
+main: com.schemx.SchemXPlugin
+api-version: '1.21'
+author: SpiderCoreX
+description: 3D schematic ghost preview and positioning for WorldEdit. Private per-player preview; confirm pastes through the WorldEdit API with undo/redo history.
+website: https://github.com/SpiderCoreX
+depend:
+  - WorldEdit
+commands:
+  sx:
+    description: SchemX 3D schematic ghost preview and positioning (confirm pastes via the WorldEdit API).
+    usage: /schemx <load|list|at|flip|settings|confirm|cancel|maxblocks|help>
+    aliases: [schemx]
+permissions:
+  schemx.use:
+    description: Use SchemX schematic previews, control items and basic commands.
+    default: true
+  schemx.reload:
+    description: Reload the SchemX configuration.
+    default: op
+  schemx.admin:
+    description: View SchemX diagnostics and the detected WorldEdit schematic folder.
+    default: op
+    children:
+      schemx.use: true
+      schemx.reload: true
+  schemx.*:
+    description: All SchemX permissions.
+    default: op
+    children:
+      schemx.use: true
+      schemx.reload: true
+      schemx.admin: true
