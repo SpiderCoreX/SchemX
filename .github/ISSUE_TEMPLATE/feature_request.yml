@@ -1,0 +1,58 @@
+name: Feature Request
+description: Suggest an idea for SchemX
+labels: ['enhancement']
+title: "[Feature]: "
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Got an idea that would make SchemX better? Drop it here!
+
+        SchemX is a schematic preview & positioning plugin - the flow is
+        "ghost it, position it, confirm it". Features that fit that flow
+        are the easiest to take on. Check the README first in case what
+        you want already exists.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your feature request related to a problem?
+      description: A clear and concise description of the problem.
+      placeholder: e.g. I'm always frustrated when ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution you'd like
+      description: A clear and concise description of what you want to happen.
+      placeholder: e.g. When I do X, I want Y so that Z ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Describe alternatives you've considered
+      description: Any alternative solutions or features you've considered.
+      placeholder: e.g. I could do this with WorldEdit commands, but ...
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Does it fit SchemX?
+      description: Tick what applies - it helps us triage faster.
+      options:
+        - label: It fits the preview & positioning workflow.
+        - label: It works with WorldEdit schematics (no new file formats).
+        - label: It keeps `confirm` pasting exactly as it is (undo must keep working).
+        - label: I have searched the existing issues and this request has not been made yet.
+          required: true
+
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Additional context
+      description: Add any other context - mockups, screenshots, or examples - below.

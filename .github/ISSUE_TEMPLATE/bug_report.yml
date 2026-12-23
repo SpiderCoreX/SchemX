@@ -1,0 +1,129 @@
+name: Bug Report
+description: Report a way in which SchemX is not working as intended
+labels: ['bug']
+title: "[Bug]: "
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+
+        Please note that this form is only for bugs in SchemX itself.
+        For installation help or other support, read the README first -
+        the Install, Commands and Settings sections cover most questions.
+
+  - type: input
+    id: schemx-version
+    attributes:
+      label: SchemX Version
+      description: The full version of SchemX, found by running `/sx info`.
+      placeholder: e.g. 2.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: mc-version
+    attributes:
+      label: Minecraft Version
+      description: The Minecraft version your server runs.
+      placeholder: e.g. 1.21.11
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Server Software
+      description: |
+        The platform you are on (Paper recommended) and its build.
+        Please update before reporting - old versions or hybrids will
+        receive little to no support.
+      placeholder: e.g. git-Paper-567 (MC 1.21.11)
+    validations:
+      required: true
+
+  - type: input
+    id: we-version
+    attributes:
+      label: WorldEdit Version
+      description: The full version of WorldEdit, found by using `/we version`.
+      placeholder: e.g. 7.4.6 or 7.3.6
+    validations:
+      required: true
+
+  - type: input
+    id: java-version
+    attributes:
+      label: Java Version
+      description: Java version the server runs on (SchemX needs Java 21+).
+      placeholder: e.g. Java 21 (Temurin)
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      description: Please confirm the following before submitting. Your report may be closed otherwise.
+      options:
+        - label: I am using the latest SchemX release (2.0.0).
+          required: true
+        - label: I am using a supported Minecraft version (1.21.11 or newer).
+          required: true
+        - label: I am using an up-to-date server platform (Paper recommended) and a compatible WorldEdit version.
+          required: true
+        - label: I am NOT using a hybrid server, e.g. Arclight, Mohist, or Cardboard.
+          required: true
+        - label: I have searched the existing issues and this bug has not been reported yet.
+          required: true
+
+  - type: textarea
+    id: bug-description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected Behavior
+      description: The behavior that you expected, instead of the bugged behavior that occurs.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Reproduction Steps
+      description: Steps to reproduce the behavior.
+      value: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: errors-or-logs
+    attributes:
+      label: Errors or Logs
+      description: |
+        Paste relevant server console errors here. Tip - set `debug: true`
+        in plugins/SchemX/config.yml, reproduce the issue, then include the
+        output of `/sx info` along with the log lines.
+      placeholder: Paste logs here
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or Videos
+      description: If applicable, add screenshots or videos to help explain the issue.
+
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything Else?
+      description: Add any additional context you can provide below.
