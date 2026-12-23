@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 README & Documentation
+    url: https://github.com/SpiderCoreX/SchemX#readme
+    about: Installation, commands, settings and permissions are all covered in the README - check there first.
+  - name: 🛡️ Report a Security Vulnerability
+    url: https://github.com/SpiderCoreX/SchemX/security/policy
+    about: Found a security issue? Report it privately through the Security tab instead of a public issue.
